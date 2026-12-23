@@ -10,6 +10,9 @@
 </head>
 
 <body>
+    {% for message in messages %}
+    <p class="message">{{ message }}</p>
+    {% endfor %}
     <h1>{{ idee.titre }}</h1>
     <p>{{ idee.description }}</p>
     <p>Auteur : {{ idee.auteur }}</p>

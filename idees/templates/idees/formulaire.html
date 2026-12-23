@@ -19,9 +19,11 @@
             {% csrf_token %}
             <p>
                 {{ form.titre }}
+                {{ form.titre.errors }}
             </p>
             <p>
                 {{ form.description }}
+                {{ form.description.errors }}
             </p>
             <button type="submit">Proposer</button>
         </form>
