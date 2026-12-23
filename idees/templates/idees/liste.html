@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Liste des idées</title>
+</head>
+
+<body>
+    <h1>Les idées</h1>
+    <style>
+        body {
+            font-family: system-ui, Arial;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+            color: #1f2933
+        }
+        
+        h1,
+        a {
+            color: #325b74
+        }
+        
+        li {
+            margin: 6px 0
+        }
+        
+        nav a {
+            margin-right: 16px
+        }
+    </style>
+    <ul>
+        {% for idee in idees %}
+        <li>
+            <a href="{% url 'idees:fiche' idee.pk %}">{{ idee.titre }}</a> — {{ idee.auteur }} — {{ idee.get_statut_display }} — <span>{{ idee.nombre_votes }} {% if idee.nombre_votes == 1 %}vote{% else %}votes{% endif %}</span>
+        </li>
+        {% empty %}
+        <li>Aucune idée pour le moment.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+
+</html>
