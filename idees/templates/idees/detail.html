@@ -17,6 +17,13 @@
     <p>{{ idee.description }}</p>
     <p>Auteur : {{ idee.auteur }}</p>
     <p>{{ idee.nombre_votes }} {% if idee.nombre_votes == 1 %}vote{% else %}votes{% endif %}</p>
+
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'idees:voter' idee.pk %}">
+        {% csrf_token %}
+        <button type="submit">Voter</button>
+    </form>
+    {% endif %}
 </body>
 
 </html>
