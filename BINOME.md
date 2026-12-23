@@ -10,7 +10,7 @@ mais chacun doit pouvoir expliquer tout le projet.*
 Partie A : nous avons tous les deux créé les deux modèles (Idée et Vote). et on l'a relu ensemble. Les commandes ont été effectué sur nos deux postes pour s'assurer que nous comprenions bien ce que nous avons produit. 
 
 Partie B : les catlogues pour html sont réalisé a partir de ce que nous avions a disposition dans le tp2.
-
+On a beaucoup utilisé le cours du jour 1 également.
 
 ## Ressources utilisées
 https://docs.djangoproject.com/en/6.1/ref/models/options/

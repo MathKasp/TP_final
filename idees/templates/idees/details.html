@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>{{ idee.titre }}</title>
+    <link rel="stylesheet" href="{% 'idees/idees.css' %}">
+</head>
+
+<body>
+    <h1>{{ idee.titre }}</h1>
+    <p>{{ idee.description }}</p>
+    <p>Auteur : {{ idee.auteur }}</p>
+    <p>{{ idee.nombre_votes }} {% if idee.nombre_votes == 1 %}vote{% else %}votes{% endif %}</p>
+</body>
+
+</html>
