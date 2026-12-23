@@ -16,3 +16,4 @@ https://docs.djangoproject.com/en/6.1/ref/models/options/
 
 ## Ce qui ne marche pas, ou pas complètement
 
+Il est impossible d'utiliser une liste pour les choix car cela provoque des erreurs dans les tests.

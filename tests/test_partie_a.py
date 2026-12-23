@@ -15,7 +15,7 @@ def test_a_une_idee_a_ses_champs(idee):
 
 def test_a_une_idee_est_proposee_par_defaut(idee, modeles):
     assert idee.statut == "proposee"
-    valeurs = {valeur for valeur, _ in modeles.Idee.statut.choices}
+    valeurs = {valeur for valeur, _ in modeles.Idee.Statut.choices}
     assert valeurs == {"proposee", "retenue", "ecartee"}
 
 
