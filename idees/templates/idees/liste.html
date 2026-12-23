@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="fr">
 
@@ -33,7 +34,7 @@
     <ul>
         {% for idee in idees %}
         <li>
-            <a href="{% url 'idees:fiche' idee.pk %}">{{ idee.titre }}</a> — {{ idee.auteur }} — {{ idee.get_statut_display }} — <span>{{ idee.nombre_votes }} {% if idee.nombre_votes == 1 %}vote{% else %}votes{% endif %}</span>
+            <a href="{% url 'idees:detail' idee.pk %}">{{ idee.titre }}</a> — {{ idee.auteur }} — {{ idee.get_statut_display }} — <span>{{ idee.nombre_votes }} {% if idee.nombre_votes == 1 %}vote{% else %}votes{% endif %}</span>
         </li>
         {% empty %}
         <li>Aucune idée pour le moment.</li>
