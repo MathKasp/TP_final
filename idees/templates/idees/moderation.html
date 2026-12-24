@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<h1>Moderation des idées </h1>
+
+<ul>
+    {% for idee in idees %}
+    <form method="post" action="{% url 'idees:statut' idee.pk %}">
+        {% csrf_token %}
+        <li>Idée : {{ idee.titre }}</li>
+        <label for="statut">Statut :</label>
+        <button type="submit" name="statut" value="acceptée">Acceptée</button>
+        <button type="submit" name="statut" value="refusée">Refusée</button>
+    </form>
+    {% endfor %}
+</ul>
+
+</html>

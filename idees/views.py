@@ -67,3 +67,35 @@ def voter(request, pk):
     idee.votes.create(votant=request.user)
     messages.success(request, "Votre vote a bien été pris en compte.")
     return redirect("idees:detail", pk=idee.pk)
+
+def statut(request, pk):
+    try:
+        idee = Idee.objects.get(pk=pk)
+    except Idee.DoesNotExist as erreur:
+        raise Http404("Cette idée n'existe pas.") from erreur
+
+    if not request.user.has_perm("idees.moderer_idee"):
+        return render(request, "idees/detail.html", {"idee": idee}, status=403)
+
+    if request.method == "POST":
+        statut = request.POST.get("statut")
+        
+        if statut not in (Idee.Statut.RETENUE, Idee.Statut.ECARTEE): # Idee.Statut.PROPOSEE
+            return render(request, "idees/moderer.html", {"idee": idee, "error": "Statut invalide."}, status=400)
+        
+        idee.statut = statut
+        idee.save()
+        messages.success(request, "Le statut de l'idée a été mis à jour.")
+        return redirect("idees:detail", pk=idee.pk)
+    
+    return render(request, "idees/moderer.html", {"idee": idee})
+
+def moderation(request):
+    if not request.user.has_perm("idees.moderer_idee"):
+        return render(request, "idees/liste.html", {"error": "Vous n'avez pas la permission de modérer les idées."}, status=403)
+
+    idees = (
+        Idee.objects.filter(statut__in=Idee.Statut.PROPOSEE)
+        .select_related("auteur")
+    )
+    return render(request, "idees/moderation.html", {"idees": idees})

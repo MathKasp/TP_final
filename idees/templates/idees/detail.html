@@ -1,18 +1,8 @@
-{% load static %}
+{% extends "idees/base.html" %}
 
-<!doctype html>
-<html lang="fr">
+{% block titre %}{{ idee.titre }}{% endblock %}
 
-<head>
-    <meta charset="utf-8">
-    <title>{{ idee.titre }}</title>
-    <link rel="stylesheet" href="{% static 'idees/idees.css' %}">
-</head>
-
-<body>
-    {% for message in messages %}
-    <p class="message">{{ message }}</p>
-    {% endfor %}
+{% block contenu %}
     <h1>{{ idee.titre }}</h1>
     <p>{{ idee.description }}</p>
     <p>Auteur : {{ idee.auteur }}</p>
@@ -24,6 +14,4 @@
         <button type="submit">Voter</button>
     </form>
     {% endif %}
-</body>
-
-</html>
+{% endblock %}

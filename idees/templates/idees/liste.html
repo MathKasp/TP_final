@@ -1,36 +1,7 @@
-{% load static %}
-<!doctype html>
-<html lang="fr">
+{% extends "idees/base.html" %}
 
-<head>
-    <meta charset="utf-8">
-    <title>Liste des idées</title>
-</head>
-
-<body>
+{% block contenu %}
     <h1>Les idées</h1>
-    <style>
-        body {
-            font-family: system-ui, Arial;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 24px;
-            color: #1f2933
-        }
-        
-        h1,
-        a {
-            color: #325b74
-        }
-        
-        li {
-            margin: 6px 0
-        }
-        
-        nav a {
-            margin-right: 16px
-        }
-    </style>
     <ul>
         {% for idee in idees %}
         <li>
@@ -40,7 +11,4 @@
         <li>Aucune idée pour le moment.</li>
         {% endfor %}
     </ul>
-
-</body>
-
-</html>
+{% endblock %}
