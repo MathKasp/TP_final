@@ -25,6 +25,8 @@ La documentation 2 + documentation jour 3 pour la réalisation du path et les me
 ### Partie E :
 On a utilisé les cours du jour 2 pour pouvoir réliser les logs. De manière générale, pour chaque partie, nous avons progressivement avancé à l'aide du cours et de documentation sur internet, puis une fois une première version des features demandés réalisé nous avons paufiné et l'aide des tests présent de le TP. chaque étape a été réalisé avec notre attention commune, on a pas particulirement séparé notre attention sur plusieurs taches simultanés. 
 
+logger page 27 du jour 2 pdf
+
 ## Ressources utilisées
 doc 1 : https://docs.djangoproject.com/en/6.1/ref/models/options/
 
