@@ -35,7 +35,7 @@ class Idee(models.Model):
         
 class Vote(models.Model):
     idee = models.ForeignKey(Idee, on_delete=models.CASCADE, related_name="votes")
-    votant = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="votes")
+    votant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="votes")
     
     class Meta:
         unique_together = ("idee", "votant")
