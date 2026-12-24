@@ -9,8 +9,8 @@
         {% csrf_token %}
         <li>Idée : {{ idee.titre }}</li>
         <label for="statut">Statut :</label>
-        <button type="submit" name="statut" value="acceptée">Acceptée</button>
-        <button type="submit" name="statut" value="refusée">Refusée</button>
+        <button type="submit" name="statut" value="retenue">Acceptée</button>
+        <button type="submit" name="statut" value="ecartee">Refusée</button>
     </form>
     {% endfor %}
 </ul>

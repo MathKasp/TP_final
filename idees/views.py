@@ -1,3 +1,4 @@
+import logging
 from django.shortcuts import render, redirect
 from django.db.models import Count
 from django.http import Http404
@@ -8,6 +9,8 @@ from django.contrib import messages
 from django.views.decorators.http import require_POST
 
 from .models import Idee
+
+logger = logging.getLogger("idees")
 
 class IdeeForm(forms.ModelForm):
     class Meta:
@@ -81,21 +84,22 @@ def statut(request, pk):
         statut = request.POST.get("statut")
         
         if statut not in (Idee.Statut.RETENUE, Idee.Statut.ECARTEE): # Idee.Statut.PROPOSEE
-            return render(request, "idees/moderer.html", {"idee": idee, "error": "Statut invalide."}, status=400)
+            return render(request, "idees/moderation.html", {"idee": idee, "error": "Statut invalide."}, status=400)
         
         idee.statut = statut
         idee.save()
         messages.success(request, "Le statut de l'idée a été mis à jour.")
+        logger.info( "Le modérateur %s a changé le statut de l'idée %s en %s.", request.user.get_username(), idee.pk, statut,)
         return redirect("idees:detail", pk=idee.pk)
     
-    return render(request, "idees/moderer.html", {"idee": idee})
+    return render(request, "idees/moderation.html", {"idee": idee}, status = 405)
 
 def moderation(request):
     if not request.user.has_perm("idees.moderer_idee"):
         return render(request, "idees/liste.html", {"error": "Vous n'avez pas la permission de modérer les idées."}, status=403)
 
     idees = (
-        Idee.objects.filter(statut__in=Idee.Statut.PROPOSEE)
+        Idee.objects.filter(statut__in=[Idee.Statut.PROPOSEE])
         .select_related("auteur")
     )
     return render(request, "idees/moderation.html", {"idees": idees})
